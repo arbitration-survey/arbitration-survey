@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استمارة تحكيم أداة الدراسة</title>
+<meta name="description" content="استمارة تحكيم أداة دراسة: تأثير استخدام تقنيات الذكاء الاصطناعي في تحسين جودة المراجعة من وجهة نظر المحاسبين القانونيين اليمنيين">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f0; --card:#ffffff; --ink:#10231d; --muted:#3d554c; --line:#d7e0db;
+  --navy:#0a2c4e; --emerald:#0a6b4f; --emerald-d:#07503a; --gold:#b98a12; --gold-l:#e8c766;
+  --ok:#0a6b4f; --ok-bg:#e2f2ea; --edit:#8a5a00; --edit-bg:#fdf0d3; --no:#a61c1c; --no-bg:#fbe4e4;
+  --radius:16px; --shadow:0 2px 10px rgba(10,44,78,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;font-size:16.5px;line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px 56px}
+svg.ic{width:19px;height:19px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
+
+/* الترويسة الثابتة */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line)}
+.topbar-in{max-width:880px;margin:0 auto;padding:7px 14px;display:flex;align-items:center;gap:10px}
+.topbar .t{font-weight:800;font-size:.98rem;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sp{flex:1}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);
+  border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem;min-height:38px}
+.tbtn:hover{border-color:var(--emerald);color:var(--emerald-d)}
+.tbtn svg.ic{width:17px;height:17px}
+.progress-line{height:5px;background:#dde7e1}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width .35s ease}
+.progress-info{max-width:880px;margin:0 auto;padding:2px 14px 6px;font-size:.82rem;color:var(--muted);font-weight:700}
+
+/* الغلاف */
+.cover{margin-top:16px;border-radius:22px;color:#fff;padding:30px 24px 24px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#071f38 0%,var(--navy) 38%,#0a4a3a 78%,var(--emerald) 100%);
+  box-shadow:0 10px 28px rgba(7,31,56,.28)}
+.cover::after{content:"";position:absolute;inset:auto -60px -90px auto;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,199,102,.28),transparent 65%)}
+.cover .basmala{font-size:1.15rem;font-weight:700;color:var(--gold-l);margin:0 0 8px}
+.cover .org{margin:0;font-size:.98rem;color:#dcebe4;font-weight:500}
+.cover .org b{color:#fff}
+.cover h1{margin:16px 0 4px;font-size:1.85rem;font-weight:800;line-height:1.35}
+.cover .study{margin:0 auto;max-width:640px;font-size:1.12rem;font-weight:700;color:#f3e5b8;line-height:1.7}
+.cover .rule{width:84px;height:3px;background:var(--gold-l);border-radius:3px;margin:16px auto 0}
+
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow)}
+.info .k{font-size:.82rem;font-weight:800;color:var(--emerald-d);display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.info .k svg.ic{width:16px;height:16px;color:var(--gold)}
+.info .v{font-weight:700;font-size:.98rem;line-height:1.55}
+.info .v small{display:block;color:var(--muted);font-weight:500;font-size:.86rem}
+
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px;margin-top:16px}
+.card h2{margin:0 0 6px;font-size:1.22rem;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card h2 svg.ic{color:var(--emerald)}
+.card .hint{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+details.intro summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:1.08rem;display:flex;align-items:center;gap:8px;list-style:none}
+details.intro summary::-webkit-details-marker{display:none}
+details.intro summary svg.ic{color:var(--emerald);transition:transform .25s}
+details.intro[open] summary svg.ic{transform:rotate(180deg)}
+details.intro p{margin:12px 0 0}
+.likert{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.likert span{background:var(--ok-bg);color:var(--emerald-d);border:1px solid #bfe0d0;border-radius:999px;
+  padding:4px 13px;font-weight:800;font-size:.9rem}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field label{display:block;font-weight:800;font-size:.94rem;margin-bottom:5px;color:var(--navy)}
+.field label .req{color:var(--no)}
+.field input,.field textarea,textarea.note{width:100%;border:1.5px solid var(--line);border-radius:12px;
+  padding:11px 13px;background:#fbfdfc;min-height:48px}
+.field input:focus,.field textarea:focus,textarea.note:focus{outline:2px solid var(--emerald);outline-offset:1px;border-color:var(--emerald)}
+.field.invalid input{border-color:var(--no);background:#fff7f7}
+.err-msg{display:none;color:var(--no);font-weight:700;font-size:.88rem;margin-top:4px}
+.invalid .err-msg{display:block}
+
+.demo-q{border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:11px;background:#fbfdfc}
+.demo-q .q{font-weight:800;color:var(--navy)}
+.demo-q .q .n{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;
+  background:var(--navy);color:#fff;font-size:.85rem;margin-inline-end:7px;vertical-align:-6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chips span{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font-weight:600;font-size:.92rem;color:var(--muted)}
+
+/* خريطة المحاور */
+.mode-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.mode-row .lbl{font-weight:800;color:var(--navy)}
+.seg{display:inline-flex;background:#dde7e1;border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:800;color:var(--muted);min-height:40px}
+.seg button.active{background:#fff;color:var(--navy);box-shadow:var(--shadow)}
+.axis-map{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.axis{border:1.5px solid var(--line);background:#fbfdfc;border-radius:14px;padding:11px 13px;text-align:right;width:100%}
+.axis:hover{border-color:var(--emerald)}
+.axis.current{border-color:var(--emerald);background:var(--ok-bg)}
+.axis.done{border-color:#9fd0b8}
+.axis .a-t{font-weight:800;font-size:.93rem;color:var(--navy);line-height:1.5;display:block}
+.axis .a-m{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:.82rem;font-weight:800;color:var(--muted)}
+.axis .bar{height:6px;background:#dde7e1;border-radius:6px;margin-top:5px;overflow:hidden}
+.axis .bar i{display:block;height:100%;background:var(--emerald);border-radius:6px;transition:width .3s}
+
+/* المجموعات والفقرات */
+.group-head{margin:26px 2px 4px}
+.group-head .sec{font-size:.88rem;font-weight:800;color:var(--emerald-d)}
+.group-head h2{margin:2px 0 0;font-size:1.32rem;color:var(--navy)}
+.group-head .g-info{color:var(--muted);font-weight:700;font-size:.9rem}
+.item{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:17px 18px;margin-top:13px;scroll-margin-top:110px}
+.item.answered{border-color:#9fd0b8}
+.item.invalid{border-color:var(--no);background:#fffafa}
+.item .i-top{display:flex;gap:11px;align-items:flex-start}
+.item .i-num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;margin-top:2px}
+.item.answered .i-num{background:var(--emerald)}
+.item .i-text{font-size:1.08rem;font-weight:700;line-height:1.75;margin:0}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:13px;min-height:56px;padding:9px 6px;
+  display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:.98rem;color:var(--muted);
+  text-align:center;line-height:1.35;transition:border-color .15s,background .15s,color .15s}
+.opt:hover{border-color:#9db8ab}
+.opt.sel-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--emerald-d)}
+.opt.sel-edit{background:var(--edit-bg);border-color:#d9a514;color:var(--edit)}
+.opt.sel-no{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+.note-wrap{margin-top:12px}
+.note-wrap label{display:block;font-weight:800;font-size:.92rem;color:var(--navy);margin-bottom:5px}
+.note-wrap label .req{color:var(--no)}
+textarea.note{min-height:64px;resize:vertical}
+.add-note{margin-top:11px;border:0;background:none;color:var(--emerald-d);font-weight:800;font-size:.92rem;
+  display:inline-flex;align-items:center;gap:5px;padding:4px 2px}
+.add-note svg.ic{width:15px;height:15px}
+
+.nav-row{display:grid;grid-template-columns:1fr 2fr;gap:11px;margin-top:20px}
+.nav-row.single{grid-template-columns:1fr}
+.big-btn{border:0;border-radius:14px;min-height:58px;padding:13px 18px;font-size:1.08rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.big-btn.primary{background:linear-gradient(135deg,var(--navy),var(--emerald));color:#fff;box-shadow:0 6px 18px rgba(10,107,79,.3)}
+.big-btn.primary:hover{filter:brightness(1.08)}
+.big-btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.big-btn:disabled{opacity:.55;cursor:not-allowed}
+.submit-btn{width:100%;margin-top:18px;background:linear-gradient(135deg,var(--emerald),var(--emerald-d));color:#fff;
+  font-size:1.16rem;min-height:62px}
+.alert{display:none;border-radius:13px;padding:13px 16px;font-weight:700;margin-top:16px}
+.alert.show{display:block}
+.alert.err{background:var(--no-bg);color:var(--no);border:1.5px solid #f0b9b9}
+.verdict-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+
+/* شاشة النجاح */
+.success{text-align:center;padding:38px 22px}
+.success .badge{width:82px;height:82px;border-radius:50%;background:var(--ok-bg);color:var(--emerald);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.success .badge svg.ic{width:44px;height:44px;stroke-width:2.4}
+.success h2{justify-content:center;font-size:1.5rem}
+.success .ref{display:inline-block;background:#f3e5b8;border:1.5px dashed var(--gold);border-radius:12px;
+  padding:8px 22px;font-weight:800;font-size:1.15rem;color:#6b5205;margin-top:8px;direction:ltr}
+.success .when{color:var(--muted);font-weight:700;margin-top:8px}
+.success .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+/* النتائج */
+.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px}
+.stat{background:#fbfdfc;border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}
+.stat .num{font-size:1.55rem;font-weight:800;color:var(--navy);line-height:1.2}
+.stat .lbl{font-size:.84rem;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
+.stat .lbl svg.ic{width:15px;height:15px;color:var(--emerald)}
+.bar-row{display:grid;grid-template-columns:150px 1fr 74px;align-items:center;gap:11px;margin-top:10px}
+.bar-row .b-lbl{font-weight:800;font-size:.94rem}
+.bar-track{height:15px;background:#e4ece7;border-radius:9px;overflow:hidden}
+.bar-fill{height:100%;border-radius:9px;transition:width .45s ease}
+.bar-fill.ok{background:var(--ok)} .bar-fill.edit{background:#d9a514} .bar-fill.no{background:#c62f2f}
+.bar-fill.navy{background:var(--navy)} .bar-fill.gold{background:var(--gold)}
+.bar-row .b-val{font-weight:800;color:var(--muted);font-size:.92rem;text-align:left;direction:ltr}
+.stack{display:flex;height:14px;border-radius:8px;overflow:hidden;background:#e4ece7;margin-top:8px}
+.stack i{display:block;height:100%}
+.stack .s-ok{background:var(--ok)} .stack .s-edit{background:#d9a514} .stack .s-no{background:#c62f2f}
+.res-group{border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:13px;background:#fbfdfc}
+.res-group h3{margin:0;font-size:1.05rem;color:var(--navy)}
+.res-group .sec{font-size:.83rem;font-weight:800;color:var(--emerald-d)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:9px;font-size:.88rem;font-weight:800;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.res-item{border-top:1px dashed var(--line);padding:12px 2px 4px;margin-top:12px}
+.res-item .r-t{font-weight:700}
+.res-item .r-t .n{color:var(--emerald-d);font-weight:800}
+.res-item .r-pcts{font-size:.88rem;font-weight:800;color:var(--muted);margin-top:6px}
+.notes-list{margin:9px 0 4px;padding:0;list-style:none}
+.notes-list li{background:var(--edit-bg);border-inline-start:4px solid #d9a514;border-radius:8px;
+  padding:8px 12px;margin-top:7px;font-size:.95rem}
+.empty{color:var(--muted);font-weight:700;text-align:center;padding:22px 10px}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.res-actions .big-btn{min-height:52px;font-size:1rem;flex:1;min-width:180px}
+
+footer{text-align:center;color:var(--muted);font-weight:700;margin-top:34px;line-height:1.9}
+.toast{position:fixed;inset-inline:0;bottom:22px;z-index:80;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
+.toast span{background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:11px 22px;
+  box-shadow:0 8px 24px rgba(7,31,56,.35);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;max-width:100%}
+.toast.show span{opacity:1;transform:none}
+.hidden{display:none !important}
+.owner-login{max-width:460px;margin:16px auto 0}
+.sub-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:#fbfdfc}
+.sub-card .s-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.sub-card .s-name{font-weight:800;color:var(--navy);font-size:1.05rem}
+.sub-card .s-meta{color:var(--muted);font-weight:700;font-size:.9rem}
+.sub-card details{margin-top:8px}
+.sub-card summary{cursor:pointer;font-weight:800;color:var(--emerald-d)}
+.sub-card .s-ans{font-size:.93rem;margin-top:6px}
+.sub-card .s-ans b{color:var(--navy)}
+
+@media (max-width:700px){
+  body{font-size:16px}
+  .topbar .t{font-size:.9rem}
+  .tbtn{padding:6px 10px;font-size:.85rem}
+  .tbtn .bt{display:none}
+  .cover{padding:24px 16px 20px}
+  .cover h1{font-size:1.5rem}
+  .cover .study{font-size:1.02rem}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .fields{grid-template-columns:1fr}
+  .axis-map{grid-template-columns:1fr 1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-grid .stat:last-child{grid-column:span 2}
+  .bar-row{grid-template-columns:104px 1fr 64px}
+  .opt{font-size:.9rem;min-height:58px;flex-direction:column;gap:3px}
+  .verdict-opts{grid-template-columns:1fr}
+  .verdict-opts .opt{flex-direction:row}
+  .card{padding:17px 15px}
+  .item{padding:15px 14px;scroll-margin-top:96px}
+}
+@media print{
+  .topbar,.res-actions,.toast,#owner-login{display:none !important}
+  body{background:#fff}
+  .card,.item,.info{box-shadow:none}
+  #view-form{display:none !important}
+  #view-owner{display:block !important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 114 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 010 5.9M18.6 15.4c1.6.7 2.6 2.2 3 4.6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6.5 10L12 15.5 17.5 10M4 20h16"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 3v5h-5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="18" rx="2"/><path d="M9 4a3 3 0 016 0M9.5 12h5M9.5 16h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="t">استمارة تحكيم أداة الدراسة</div>
+    <div class="sp"></div>
+    <button type="button" class="tbtn" id="btn-share-top"><svg class="ic"><use href="#i-share"/></svg><span class="bt">مشاركة</span></button>
+  </div>
+  <div class="progress-line"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="progress-info" id="progress-info">أنجزت 0 من 40 فقرة (0٪)</div>
+</header>
+
+<main class="wrap">
+  <section class="cover">
+    <p class="basmala">بسم الله الرحمن الرحيم</p>
+    <p class="org">الجمهورية اليمنية — وزارة التربية والتعليم والبحث العلمي<br>
+    <b>جامعة العلوم والتكنولوجيا – فرع إب</b><br>كلية العلوم الإدارية — قسم المحاسبة — المستوى الرابع</p>
+    <h1>استمارة تحكيم أداة الدراسة</h1>
+    <p class="study">«تأثير استخدام تقنيات الذكاء الاصطناعي في تحسين جودة المراجعة من وجهة نظر المحاسبين القانونيين اليمنيين»</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="info-grid">
+    <div class="info"><div class="k"><svg class="ic"><use href="#i-book"/></svg>إعداد الباحث</div>
+      <div class="v">عبد الملك حسن علي مصلح عطران</div></div>
+    <div class="info"><div class="k"><svg class="ic"><use href="#i-grad"/></svg>إشراف</div>
+      <div class="v">أ.د / محمد حمود السمحي<small>أستاذ المحاسبة والمراجعة</small></div></div>
+    <div class="info"><div class="k"><svg class="ic"><use href="#i-clip"/></svg>مكونات الأداة</div>
+      <div class="v">40 فقرة تحكيم<small>3 أقسام · 9 أبعاد ومؤشرات</small></div></div>
+    <div class="info"><div class="k"><svg class="ic"><use href="#i-award"/></svg>الدرجة العلمية</div>
+      <div class="v">البكالوريوس في المحاسبة<small>المستوى الرابع</small></div></div>
+  </section>
+
+
+  <div id="view-form">
+    <section class="card">
+      <details class="intro" id="intro-details">
+        <summary><svg class="ic"><use href="#i-chev"/></svg>خطاب التحكيم ونبذة عن الأداة</summary>
+        <p>سعادة الأستاذ الدكتور المحترم، السلام عليكم ورحمة الله وبركاته،،،</p>
+        <p>يقوم الباحث بإعداد دراسة علمية استكمالاً لمتطلبات نيل درجة البكالوريوس في المحاسبة بعنوان: «تأثير استخدام تقنيات الذكاء الاصطناعي في تحسين جودة المراجعة من وجهة نظر المحاسبين القانونيين اليمنيين».</p>
+        <p>أضع بين يديكم أداة الدراسة المتمثلة في الاستبانة، راجياً منكم التكرم بتحكيمها علمياً ومنهجياً، لما عُرف عنكم من خبرة أكاديمية ومهنية رصينة في مجال المحاسبة والمراجعة، ومنهجية البحث العلمي. وإن ملاحظاتكم العلمية الدقيقة حول مدى صلاحية العبارات، وارتباطها بالأبعاد التي تقيسها، ووضوح الصيغة، مع اقتراح التعديلات المناسبة والإضافات أو الحذف لما ترون ضرورياً، ستسهم في رفع جودة الأداة، وستؤخذ بعين الاعتبار كاملة قبل التطبيق الميداني.</p>
+        <p>قد تم بناء الأداة / الاستبانة بالاعتماد على الإطار النظري للدراسة، وعلى النموذج المعرفي الوارد في الفصل الثاني بهدف جمع البيانات الميدانية اللازمة لتحقيق أهداف الدراسة واختبار فرضياتها، وتتكون من ثلاثة أقسام: القسم الأول: البيانات الديموغرافية لأفراد عينة الدراسة. القسم الثاني: المتغير المستقل: استخدام تقنيات الذكاء الاصطناعي، ويتضمن أربعة أبعاد: المعالجة الذكية، النماذج التنبؤية، التعلم الآلي، الأنظمة الخبيرة، ومكوّن من 20 فقرة. القسم الثالث: المتغير التابع: جودة المراجعة – مقاسة بخمسة مؤشرات: دقة اكتشاف الأخطاء الجوهرية، الالتزام بمعايير المراجعة الدولية، الاستقلالية، جودة أدلة الإثبات، جودة تقرير المراجعة، ومكوّن من 20 فقرة.</p>
+        <p>نرجو منكم التكرم بتقييم فقرات الاستبانة بعناية، واختيار: مناسب، أو مناسب مع تعديل، أو غير مناسب، مع كتابة مقترح التعديل الدقيق في خانة الملاحظات عند اختيار «مناسب مع تعديل» أو «غير مناسب»، بما يساهم في تحسين الأداة وضمان صلاحيتها للتطبيق الميداني.</p>
+        <p>علماً أن المقياس الذي سوف يتم استخدامه مقياس (ليكرت الخماسي):</p>
+        <div class="likert">
+          <span>أوافق بشدة = 5</span><span>أوافق = 4</span><span>محايد = 3</span><span>لا أوافق = 2</span><span>لا أوافق بشدة = 1</span>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="judge-card">
+      <h2><svg class="ic"><use href="#i-users"/></svg>البيانات الخاصة بالمحكّم</h2>
+      <p class="hint">جميع الحقول إلزامية.</p>
+      <div class="fields">
+        <div class="field" id="f-name"><label for="judge-name">الاسم الكريم <span class="req">*</span></label>
+          <input id="judge-name" type="text" autocomplete="name" maxlength="200">
+          <div class="err-msg">يرجى إدخال الاسم الكريم.</div></div>
+        <div class="field" id="f-degree"><label for="judge-degree">الدرجة العلمية <span class="req">*</span></label>
+          <input id="judge-degree" type="text" maxlength="200">
+          <div class="err-msg">يرجى إدخال الدرجة العلمية.</div></div>
+        <div class="field" id="f-specialization"><label for="judge-specialization">التخصص الدقيق <span class="req">*</span></label>
+          <input id="judge-specialization" type="text" maxlength="200">
+          <div class="err-msg">يرجى إدخال التخصص الدقيق.</div></div>
+        <div class="field" id="f-workplace"><label for="judge-workplace">جهة العمل <span class="req">*</span></label>
+          <input id="judge-workplace" type="text" autocomplete="organization" maxlength="200">
+          <div class="err-msg">يرجى إدخال جهة العمل.</div></div>
+      </div>
+    </section>
+
+    <section class="card" id="demo-card">
+      <h2><svg class="ic"><use href="#i-clip"/></svg>القسم الأول: البيانات الديموغرافية لأفراد عينة الدراسة</h2>
+      <p class="hint">تُعرض للمراجعة والتحكيم كما ستظهر لعينة الدراسة، ويمكنكم كتابة ملاحظة عامة عليها في نهاية القسم.</p>
+      <div id="demo-list"></div>
+      <div class="note-wrap">
+        <label for="demo-note">ملاحظة عامة على القسم الديموغرافي (اختياري)</label>
+        <textarea class="note" id="demo-note" maxlength="2000" placeholder="اكتب ملاحظتك أو مقترح التعديل إن وُجد"></textarea>
+      </div>
+    </section>
+
+    <section class="card" id="map-card">
+      <h2><svg class="ic"><use href="#i-activity"/></svg>خريطة الأبعاد والمؤشرات</h2>
+      <div class="mode-row">
+        <span class="lbl">نمط العرض:</span>
+        <div class="seg" role="group" aria-label="نمط عرض الفقرات">
+          <button type="button" id="mode-single" class="active">محور تلو الآخر</button>
+          <button type="button" id="mode-all">عرض الكل</button>
+        </div>
+      </div>
+      <div class="axis-map" id="axis-map"></div>
+    </section>
+
+    <div id="groups"></div>
+
+    <section class="card" id="final-card">
+      <h2><svg class="ic"><use href="#i-award"/></svg>الحكم العام والملاحظات الختامية</h2>
+      <div class="note-wrap" style="margin-top:0">
+        <label for="general-notes">ملاحظات عامة إضافية (اختياري)</label>
+        <textarea class="note" id="general-notes" maxlength="2000" placeholder="أي ملاحظات أو إضافات ترونها ضرورية لتحسين الأداة"></textarea>
+      </div>
+      <div id="verdict-wrap">
+        <p style="font-weight:800;color:var(--navy);margin:18px 0 0">الحكم العام على الأداة <span style="color:var(--no)">*</span></p>
+        <div class="verdict-opts" id="verdict-opts"></div>
+        <div class="err-msg">يرجى اختيار الحكم العام على الأداة.</div>
+      </div>
+      <div class="alert err" id="form-alert" role="alert"></div>
+      <button type="button" class="big-btn submit-btn" id="btn-submit"><svg class="ic"><use href="#i-send"/></svg><span>إرسال استمارة التحكيم</span></button>
+      <p class="hint" style="text-align:center;margin:12px 0 0">تُحفظ مسودتك تلقائياً في متصفحك حتى الإرسال.</p>
+    </section>
+
+    <section class="card success hidden" id="success-card">
+      <div class="badge"><svg class="ic"><use href="#i-check"/></svg></div>
+      <h2>تم استلام استمارة التحكيم بنجاح</h2>
+      <p style="margin:6px 0 0">شكراً لكم على وقتكم وملاحظاتكم العلمية القيّمة.</p>
+      <div class="ref" id="success-ref"></div>
+      <div class="when" id="success-when"></div>
+      <div class="acts">
+        <button type="button" class="big-btn ghost" id="btn-success-share"><svg class="ic"><use href="#i-share"/></svg>مشاركة الرابط</button>
+        <button type="button" class="big-btn ghost" id="btn-new-form"><svg class="ic"><use href="#i-refresh"/></svg>استمارة جديدة</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-owner" class="hidden">
+    <section class="card owner-login" id="owner-login">
+      <h2><svg class="ic"><use href="#i-award"/></svg>لوحة المالك</h2>
+      <p class="hint">أدخل مفتاح المالك لعرض العدّادات والنتائج والاستمارات المُرسلة.</p>
+      <div class="field" id="f-admin-key">
+        <label for="admin-key">مفتاح المالك <span class="req">*</span></label>
+        <input id="admin-key" type="password" autocomplete="current-password">
+        <div class="err-msg" id="admin-key-err">المفتاح غير صحيح.</div>
+      </div>
+      <div class="alert err" id="owner-alert" role="alert"></div>
+      <button type="button" class="big-btn primary" id="btn-owner-login" style="width:100%;margin-top:14px">دخول</button>
+    </section>
+    <section class="card hidden" id="owner-panel">
+      <h2><svg class="ic"><use href="#i-chart"/></svg>العدّادات والنتائج والاستمارات</h2>
+      <div id="results-body"><div class="empty">جارٍ التحميل…</div></div>
+      <div id="submissions-body"></div>
+      <div class="res-actions">
+        <button type="button" class="big-btn primary" id="btn-csv"><svg class="ic"><use href="#i-download"/></svg>تصدير CSV لExcel</button>
+        <button type="button" class="big-btn ghost" id="btn-print"><svg class="ic"><use href="#i-printer"/></svg>طباعة التقرير</button>
+        <button type="button" class="big-btn ghost" id="btn-refresh-stats"><svg class="ic"><use href="#i-refresh"/></svg>تحديث</button>
+        <button type="button" class="big-btn ghost" id="btn-owner-logout">تسجيل الخروج</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    وتفضلوا بقبول خالص الشكر والتقدير..<br>
+    جامعة العلوم والتكنولوجيا – فرع إب · كلية العلوم الإدارية · قسم المحاسبة
+  </footer>
+</main>
+<div class="toast" id="toast"><span></span></div>
+<script>
+"use strict";
+var GROUPS = [{"id":"smart-processing","section":"القسم الثاني: المتغير المستقل – استخدام تقنيات الذكاء الاصطناعي","title":"البعد الأول: المعالجة الذكية","items":[[1,"تحول المعالجة الذكية المستندات الورقية والعقود إلى بيانات قابلة للتحليل"],[2,"تستخلص المعالجة الذكية العلاقات والأنماط من البيانات غير المهيكلة"],[3,"تدقق المعالجة الذكية القيود اليومية آلياً وتضبط أخطاء الإدخال اليدوي"],[4,"تطابق المعالجة الذكية أرصدة الحسابات مع المستندات المؤيدة بصورة آلية"],[5,"توثق المعالجة الذكية إجراءات المراجعة بصورة منظمة يسهل تتبعها"]]},{"id":"predictive-models","section":"القسم الثاني: المتغير المستقل – استخدام تقنيات الذكاء الاصطناعي","title":"البعد الثاني: النماذج التنبؤية","items":[[6,"تقدر النماذج التنبؤية مخاطر المراجعة بدقة أعلى من الطرق التقليدية"],[7,"تتنبأ النماذج التنبؤية بالمناطق الأكثر عرضة للتحريف الجوهري في القوائم المالية"],[8,"تصنف النماذج التنبؤية العملاء والمجالات وفقاً لدرجة الخطورة"],[9,"تراجع النماذج التنبؤية فرض الاستمرارية بناء على مؤشرات مالية وغير مالية"],[10,"توجه النماذج التنبؤية جهد المراجعة إلى المجالات الأعلى خطراً"]]},{"id":"machine-learning","section":"القسم الثاني: المتغير المستقل – استخدام تقنيات الذكاء الاصطناعي","title":"البعد الثالث: التعلم الآلي","items":[[11,"يكشف التعلم الآلي الأنماط غير الاعتيادية التي يصعب ملاحظتها بالفحص اليدوي"],[12,"يتتبع التعلم الآلي المعاملات الشاذة في دفتر الأستاذ العام بالكامل"],[13,"يميز التعلم الآلي بين المعاملات العادية والمعاملات المشبوهة بموضوعية"],[14,"يحدث التعلم الآلي قواعد الفحص تلقائياً عند ظهور أنماط جديدة للغش"],[15,"يحلل التعلم الآلي مجتمع البيانات كاملاً بدلاً من الاكتفاء بعينة محدودة"]]},{"id":"expert-systems","section":"القسم الثاني: المتغير المستقل – استخدام تقنيات الذكاء الاصطناعي","title":"البعد الرابع: الأنظمة الخبيرة","items":[[16,"تحاكي الأنظمة الخبيرة خبرة المراجعين المتخصصين في المواقف المعقدة"],[17,"تقترح الأنظمة الخبيرة توصيات مبنية على قواعد معرفية منظمة"],[18,"تفسر الأنظمة الخبيرة متطلبات معايير المراجعة الدولية عند تطبيقها عملياً"],[19,"تدعم الأنظمة الخبيرة الالتزام بخطوات المراجعة وفق معايير المراجعة الدولية"],[20,"تنقل الأنظمة الخبيرة خبرة المراجعين الكبار إلى المراجعين الجدد في المكتب"]]},{"id":"error-detection","section":"القسم الثالث: المتغير التابع – جودة المراجعة","title":"المؤشر الأول: دقة اكتشاف الأخطاء الجوهرية","items":[[21,"يكتشف المراجع التحريفات الجوهرية الناتجة عن الخطأ أو الغش بدقة"],[22,"يميز المراجع بين الأخطاء العرضية والتحريفات المقصودة عند الفحص"],[23,"يرصد المراجع مؤشرات الغش في مرحلة مبكرة من عملية المراجعة"],[24,"يقلل المراجع الأخطاء الجوهرية التي تكتشف بعد إصدار تقرير المراجعة"]]},{"id":"isa-compliance","section":"القسم الثالث: المتغير التابع – جودة المراجعة","title":"المؤشر الثاني: الالتزام بمعايير المراجعة الدولية","items":[[25,"يلتزم المراجع بمعايير المراجعة الدولية في جميع مراحل عملية المراجعة"],[26,"يطبق المراجع متطلبات التوثيق المهني وفقاً لمعايير المراجعة الدولية"],[27,"يوثق المراجع أي انحراف عن الإجراءات المعيارية مع بيان المبررات في ملف المراجعة"],[28,"يراجع المراجع إجراءاته دورياً للتأكد من توافقها مع التحديثات في معايير المراجعة"]]},{"id":"independence","section":"القسم الثالث: المتغير التابع – جودة المراجعة","title":"المؤشر الثالث: الاستقلالية","items":[[29,"يحافظ المراجع على استقلاليته ولا يخضع لضغوط الإدارة أو العميل"],[30,"يبدي المراجع رأيه بموضوعية دون تأثر بعلاقته مع العميل"],[31,"يمارس المراجع الشك المهني بفاعلية ولا يكتفي بمخرجات النظام دون تمحيص"],[32,"يتخذ المراجع القرار النهائي بنفسه ولا يقبل توصية النظام دون تمحيص مهني"]]},{"id":"evidence-quality","section":"القسم الثالث: المتغير التابع – جودة المراجعة","title":"المؤشر الرابع: جودة أدلة الإثبات","items":[[33,"يجمع المراجع أدلة إثبات كافية وملائمة لدعم رأيه المهني"],[34,"يتحقق المراجع من موثوقية الأدلة قبل الاعتماد عليها في إبداء الرأي"],[35,"يوثق المراجع إجراءاته في ملف المراجعة بصورة قابلة للتتبع وإعادة التنفيذ"],[36,"يوسع المراجع تغطية أدلته لتشمل مجالات أوسع من القوائم المالية"]]},{"id":"report-quality","section":"القسم الثالث: المتغير التابع – جودة المراجعة","title":"المؤشر الخامس: جودة تقرير المراجعة","items":[[37,"يصدر المراجع تقريراً واضحاً يعكس نتيجة الفحص بصورة دقيقة"],[38,"يفصح المراجع في تقريره عن التحريفات الجوهرية المكتشفة دون إغفال"],[39,"يصوغ المراجع رأيه بلغة دقيقة تتوافق مع نتيجة الأدلة التي جمعها"],[40,"يلتزم المراجع في تقريره بالهيكل والمحتوى المطلوبين في معايير المراجعة الدولية"]]}];
+var DEMOGRAPHICS = [{"q":"المؤهل العلمي","options":["دكتوراه","ماجستير","بكالوريوس","دبلوم عالي"]},{"q":"التخصص","options":["محاسبة","إدارة أعمال","اقتصاد","أخرى: ........"]},{"q":"سنوات الخبرة في المراجعة","options":["أقل من 5 سنوات","5 – أقل من 10","10 – أقل من 15","15 سنة فأكثر"]},{"q":"المسمى الوظيفي","options":["شريك / مالك مكتب","مدير مراجعة","مراجع أول","مراجع"]},{"q":"سنوات استخدامك الشخصي لتقنيات الذكاء الاصطناعي في أعمال المراجعة","options":["أقل من سنة","1 – أقل من 3 سنوات","3 سنوات فأكثر","لا أستخدمها حالياً"]}];
+var VALUE_LABELS = { suitable: "مناسب", suitable_with_edit: "مناسب مع تعديل", not_suitable: "غير مناسب" };
+var VALUE_ICONS = { suitable: "i-check", suitable_with_edit: "i-edit", not_suitable: "i-x" };
+var VALUE_CLS = { suitable: "sel-ok", suitable_with_edit: "sel-edit", not_suitable: "sel-no" };
+var VERDICT_LABELS = {
+  valid_as_is: "صالحة للتطبيق كما هي",
+  valid_after_edits: "صالحة بعد إجراء التعديلات المقترحة",
+  not_valid: "غير صالحة"
+};
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function icon(name) { return '<svg class="ic" aria-hidden="true"><use href="#' + name + '"/></svg>'; }
+function pct(part, whole) { return whole > 0 ? Math.round((part / whole) * 1000) / 10 : 0; }
+function fmtPct(v) { return (Number.isInteger(v) ? v : v.toFixed(1)) + "٪"; }
+
+var visitorId = localStorage.getItem("arb_visitor_id");
+if (!visitorId) {
+  visitorId = (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "v-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+  localStorage.setItem("arb_visitor_id", visitorId);
+}
+
+var draft = { judge: {}, demoNote: "", answers: {}, generalNotes: "", verdict: "", mode: "single", groupIdx: 0, interacted: false };
+try {
+  var saved = JSON.parse(localStorage.getItem("arb_draft_v1") || "null");
+  if (saved && typeof saved === "object") {
+    for (var k in draft) if (saved[k] !== undefined) draft[k] = saved[k];
+  }
+} catch (e) {}
+if (!draft.judge) draft.judge = {};
+if (!draft.answers) draft.answers = {};
+
+var submitting = false;
+var statsData = null;
+var statsTimer = null;
+var adminKey = "";
+try { adminKey = sessionStorage.getItem("arb_admin_key") || ""; } catch (e) {}
+
+function saveDraft() {
+  try { localStorage.setItem("arb_draft_v1", JSON.stringify(draft)); } catch (e) {}
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var t = $("toast");
+  t.firstElementChild.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+}
+
+function api(path, options) {
+  var base = location.hostname.endsWith("github.io") ? "https://arbitration-survey.pages.dev" : "";
+  return fetch(base + path, options).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (data) {
+      if (!r.ok) throw new Error(data.error || "حدث خطأ. حاول مرة أخرى.");
+      return data;
+    });
+  });
+}
+function postJson(path, payload) {
+  return api(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+}
+
+function markInteracted() {
+  if (draft.interacted) return;
+  draft.interacted = true;
+  saveDraft();
+  postJson("/api/interact", { visitorId: visitorId })
+    .catch(function () { draft.interacted = false; saveDraft(); });
+}
+
+
+/* ---------- بناء الاستمارة ---------- */
+function renderDemographics() {
+  var html = "";
+  DEMOGRAPHICS.forEach(function (d, i) {
+    html += '<div class="demo-q"><div class="q"><span class="n">' + (i + 1) + "</span>" + esc(d.q) + '</div><div class="chips">';
+    d.options.forEach(function (o) { html += "<span>" + esc(o) + "</span>"; });
+    html += "</div></div>";
+  });
+  $("demo-list").innerHTML = html;
+}
+
+function groupAnswered(g) {
+  var n = 0;
+  g.items.forEach(function (it) {
+    var a = draft.answers[it[0]];
+    if (a && a.v) n++;
+  });
+  return n;
+}
+function totalAnswered() {
+  var n = 0;
+  GROUPS.forEach(function (g) { n += groupAnswered(g); });
+  return n;
+}
+
+function renderAxisMap() {
+  var html = "";
+  GROUPS.forEach(function (g, gi) {
+    var done = groupAnswered(g);
+    var total = g.items.length;
+    var p = pct(done, total);
+    var cls = "axis" + (draft.mode === "single" && draft.groupIdx === gi ? " current" : "") + (done === total ? " done" : "");
+    html += '<button type="button" class="' + cls + '" data-axis="' + gi + '">' +
+      '<span class="a-t">' + esc(g.title) + "</span>" +
+      '<span class="a-m"><span>' + done + " من " + total + " فقرات</span><span>" + fmtPct(p) + "</span></span>" +
+      '<span class="bar"><i style="width:' + p + '%"></i></span></button>';
+  });
+  $("axis-map").innerHTML = html;
+  var btns = $("axis-map").querySelectorAll("[data-axis]");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { goToGroup(Number(b.getAttribute("data-axis")), true); });
+  });
+}
+
+function itemHtml(g, it) {
+  var n = it[0], text = it[1];
+  var a = draft.answers[n] || {};
+  var html = '<article class="item' + (a.v ? " answered" : "") + '" id="item-' + n + '">' +
+    '<div class="i-top"><div class="i-num">' + n + '</div><p class="i-text">' + esc(text) + "</p></div>" +
+    '<div class="opts" role="group" aria-label="تقييم الفقرة ' + n + '">';
+  ["suitable", "suitable_with_edit", "not_suitable"].forEach(function (v) {
+    html += '<button type="button" class="opt' + (a.v === v ? " " + VALUE_CLS[v] : "") +
+      '" data-item="' + n + '" data-value="' + v + '" aria-pressed="' + (a.v === v) + '">' +
+      icon(VALUE_ICONS[v]) + "<span>" + VALUE_LABELS[v] + "</span></button>";
+  });
+  html += "</div>";
+  var showNote = (a.v && a.v !== "suitable") || (a.note && a.note.trim()) || a.showNote;
+  if (showNote) {
+    var required = a.v && a.v !== "suitable";
+    html += '<div class="note-wrap"><label for="note-' + n + '">الملاحظات / التعديل المقترح' +
+      (required ? ' <span class="req">*</span>' : " (اختياري)") + "</label>" +
+      '<textarea class="note" id="note-' + n + '" data-note="' + n + '" maxlength="1000" ' +
+      'placeholder="اكتب مقترح التعديل الدقيق">' + esc(a.note || "") + "</textarea>" +
+      '<div class="err-msg">الملاحظة / التعديل المقترح مطلوب عند اختيار «مناسب مع تعديل» أو «غير مناسب».</div></div>';
+  } else if (a.v === "suitable") {
+    html += '<button type="button" class="add-note" data-add-note="' + n + '">' + icon("i-plus") + "إضافة ملاحظة اختيارية</button>";
+  }
+  html += "</article>";
+  return html;
+}
+
+function renderGroups() {
+  var html = "";
+  GROUPS.forEach(function (g, gi) {
+    if (draft.mode === "single" && gi !== draft.groupIdx) return;
+    var done = groupAnswered(g);
+    html += '<section id="group-' + gi + '"><div class="group-head">' +
+      '<div class="sec">' + esc(g.section) + "</div>" +
+      "<h2>" + esc(g.title) + "</h2>" +
+      '<div class="g-info">الفقرات ' + g.items[0][0] + " – " + g.items[g.items.length - 1][0] +
+      " · أُنجز " + done + " من " + g.items.length + "</div></div>";
+    g.items.forEach(function (it) { html += itemHtml(g, it); });
+    if (draft.mode === "single") {
+      var isFirst = gi === 0, isLast = gi === GROUPS.length - 1;
+      html += '<div class="nav-row' + (isFirst ? " single" : "") + '">';
+      if (!isFirst) {
+        html += '<button type="button" class="big-btn ghost" data-nav="prev">' + icon("i-prev") + "المحور السابق</button>";
+      }
+      if (!isLast) {
+        html += '<button type="button" class="big-btn primary" data-nav="next">المحور التالي: ' +
+          esc(GROUPS[gi + 1].title.replace(/^[^:]+:s*/, "")) + icon("i-next") + "</button>";
+      } else {
+        html += '<button type="button" class="big-btn primary" data-nav="final">الانتقال إلى الحكم العام والإرسال' + icon("i-next") + "</button>";
+      }
+      html += "</div>";
+    }
+    html += "</section>";
+  });
+  $("groups").innerHTML = html;
+  bindGroupEvents();
+}
+
+function bindGroupEvents() {
+  $("groups").querySelectorAll("[data-value]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = b.getAttribute("data-item");
+      var v = b.getAttribute("data-value");
+      if (!draft.answers[n]) draft.answers[n] = {};
+      draft.answers[n].v = v;
+      if (v !== "suitable") draft.answers[n].showNote = true;
+      saveDraft();
+      markInteracted();
+      refreshForm(false);
+      var card = $("item-" + n);
+      if (card) card.classList.remove("invalid");
+      if (v !== "suitable") {
+        var ta = $("note-" + n);
+        if (ta && !ta.value.trim()) ta.focus({ preventScroll: true });
+      }
+    });
+  });
+  $("groups").querySelectorAll("[data-note]").forEach(function (ta) {
+    ta.addEventListener("input", function () {
+      var n = ta.getAttribute("data-note");
+      if (!draft.answers[n]) draft.answers[n] = {};
+      draft.answers[n].note = ta.value;
+      draft.answers[n].showNote = true;
+      saveDraft();
+      markInteracted();
+      var card = $("item-" + n);
+      if (card && ta.value.trim()) card.classList.remove("invalid");
+    });
+  });
+  $("groups").querySelectorAll("[data-add-note]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = b.getAttribute("data-add-note");
+      if (!draft.answers[n]) draft.answers[n] = {};
+      draft.answers[n].showNote = true;
+      saveDraft();
+      refreshForm(false);
+      var ta = $("note-" + n);
+      if (ta) ta.focus();
+    });
+  });
+  $("groups").querySelectorAll("[data-nav]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var dir = b.getAttribute("data-nav");
+      if (dir === "next") goToGroup(draft.groupIdx + 1, true);
+      else if (dir === "prev") goToGroup(draft.groupIdx - 1, true);
+      else $("final-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
+function renderVerdict() {
+  var html = "";
+  Object.keys(VERDICT_LABELS).forEach(function (v) {
+    var cls = v === "valid_as_is" ? "sel-ok" : (v === "valid_after_edits" ? "sel-edit" : "sel-no");
+    var ic = v === "valid_as_is" ? "i-check" : (v === "valid_after_edits" ? "i-edit" : "i-x");
+    html += '<button type="button" class="opt' + (draft.verdict === v ? " " + cls : "") +
+      '" data-verdict="' + v + '" aria-pressed="' + (draft.verdict === v) + '">' +
+      icon(ic) + "<span>" + VERDICT_LABELS[v] + "</span></button>";
+  });
+  $("verdict-opts").innerHTML = html;
+  $("verdict-opts").querySelectorAll("[data-verdict]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      draft.verdict = b.getAttribute("data-verdict");
+      saveDraft();
+      markInteracted();
+      $("verdict-wrap").classList.remove("invalid");
+      renderVerdict();
+    });
+  });
+}
+
+function updateProgress() {
+  var done = totalAnswered();
+  var p = pct(done, 40);
+  $("progress-fill").style.width = p + "%";
+  $("progress-info").textContent = "أنجزت " + done + " من 40 فقرة (" + fmtPct(p) + ")";
+}
+
+function refreshForm(scrollTop) {
+  renderAxisMap();
+  renderGroups();
+  renderVerdict();
+  updateProgress();
+  $("mode-single").classList.toggle("active", draft.mode === "single");
+  $("mode-all").classList.toggle("active", draft.mode === "all");
+  if (scrollTop) $("map-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function goToGroup(gi, scroll) {
+  if (gi < 0 || gi >= GROUPS.length) return;
+  draft.groupIdx = gi;
+  saveDraft();
+  refreshForm(false);
+  if (scroll) {
+    var el = $("group-" + gi) || $("map-card");
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+/* ---------- التحقق والإرسال ---------- */
+function validateForm() {
+  var problems = [];
+  var judgeFields = [
+    ["name", "f-name", "judge-name", "الاسم الكريم"],
+    ["degree", "f-degree", "judge-degree", "الدرجة العلمية"],
+    ["specialization", "f-specialization", "judge-specialization", "التخصص الدقيق"],
+    ["workplace", "f-workplace", "judge-workplace", "جهة العمل"]
+  ];
+  judgeFields.forEach(function (f) {
+    var val = (draft.judge[f[0]] || "").trim();
+    var bad = val.length < 2;
+    $(f[1]).classList.toggle("invalid", bad);
+    if (bad) problems.push({ type: "judge", inputId: f[2], msg: "يرجى إدخال " + f[3] + "." });
+  });
+
+  GROUPS.forEach(function (g, gi) {
+    g.items.forEach(function (it) {
+      var n = it[0];
+      var a = draft.answers[n] || {};
+      if (!a.v) {
+        problems.push({ type: "item", item: n, groupIdx: gi, msg: "الفقرة " + n + " لم تُقيَّم بعد." });
+      } else if (a.v !== "suitable" && !(a.note || "").trim()) {
+        problems.push({ type: "note", item: n, groupIdx: gi, msg: "الملاحظة / التعديل المقترح مطلوب للفقرة " + n + "." });
+      }
+    });
+  });
+
+  var verdictBad = !draft.verdict;
+  $("verdict-wrap").classList.toggle("invalid", verdictBad);
+  if (verdictBad) problems.push({ type: "verdict", msg: "يرجى اختيار الحكم العام على الأداة." });
+
+  return problems;
+}
+
+function showProblem(p) {
+  if (p.type === "judge") {
+    $("judge-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { $(p.inputId).focus({ preventScroll: true }); }, 450);
+  } else if (p.type === "item" || p.type === "note") {
+    if (draft.mode === "single" && draft.groupIdx !== p.groupIdx) {
+      draft.groupIdx = p.groupIdx;
+      saveDraft();
+      refreshForm(false);
+    }
+    setTimeout(function () {
+      var card = $("item-" + p.item);
+      if (card) {
+        card.classList.add("invalid");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (p.type === "note") {
+          var ta = $("note-" + p.item);
+          if (ta) setTimeout(function () { ta.focus({ preventScroll: true }); }, 450);
+        }
+      }
+    }, 60);
+  } else if (p.type === "verdict") {
+    $("final-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function submitForm() {
+  if (submitting) return;
+  var alertBox = $("form-alert");
+  var problems = validateForm();
+  if (problems.length) {
+    alertBox.textContent = "الاستمارة غير مكتملة: " + problems[0].msg +
+      (problems.length > 1 ? " (و" + (problems.length - 1) + " مواضع أخرى تحتاج إكمالاً)" : "");
+    alertBox.classList.add("show");
+    showProblem(problems[0]);
+    return;
+  }
+  alertBox.classList.remove("show");
+  submitting = true;
+  var btn = $("btn-submit");
+  btn.disabled = true;
+  btn.querySelector("span").textContent = "جارٍ الإرسال…";
+
+  var answers = [];
+  GROUPS.forEach(function (g) {
+    g.items.forEach(function (it) {
+      var a = draft.answers[it[0]] || {};
+      answers.push({ item: it[0], value: a.v, note: (a.note || "").trim() });
+    });
+  });
+
+  postJson("/api/submit", {
+    visitorId: visitorId,
+    judge: {
+      name: (draft.judge.name || "").trim(),
+      degree: (draft.judge.degree || "").trim(),
+      specialization: (draft.judge.specialization || "").trim(),
+      workplace: (draft.judge.workplace || "").trim()
+    },
+    demoNote: (draft.demoNote || "").trim(),
+    answers: answers,
+    generalNotes: (draft.generalNotes || "").trim(),
+    verdict: draft.verdict
+  }).then(function (d) {
+    localStorage.removeItem("arb_draft_v1");
+    $("success-ref").textContent = d.reference;
+    var when = new Date(d.submittedAt);
+    $("success-when").textContent = "تاريخ الإرسال: " + when.toLocaleString("ar", {
+      year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit"
+    });
+    ["judge-card", "demo-card", "map-card", "groups", "final-card"].forEach(function (id) {
+      $(id).classList.add("hidden");
+    });
+    $("success-card").classList.remove("hidden");
+    $("success-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    toast("تم إرسال استمارة التحكيم بنجاح");
+  }).catch(function (e) {
+    alertBox.textContent = "تعذّر الإرسال: " + e.message + " إجاباتك محفوظة، تحقق من الاتصال وحاول مرة أخرى.";
+    alertBox.classList.add("show");
+    alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  }).finally(function () {
+    submitting = false;
+    btn.disabled = false;
+    btn.querySelector("span").textContent = "إرسال استمارة التحكيم";
+  });
+}
+
+function resetForm() {
+  draft = { judge: {}, demoNote: "", answers: {}, generalNotes: "", verdict: "", mode: draft.mode, groupIdx: 0, interacted: true };
+  saveDraft();
+  ["judge-name", "judge-degree", "judge-specialization", "judge-workplace", "demo-note", "general-notes"]
+    .forEach(function (id) { $(id).value = ""; });
+  ["judge-card", "demo-card", "map-card", "groups", "final-card"].forEach(function (id) {
+    $(id).classList.remove("hidden");
+  });
+  $("success-card").classList.add("hidden");
+  $("form-alert").classList.remove("show");
+  refreshForm(false);
+  $("judge-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- المشاركة ---------- */
+function sharePage() {
+  var data = {
+    title: "استمارة تحكيم أداة الدراسة",
+    text: "دعوة لتحكيم استمارة دراسة: «تأثير استخدام تقنيات الذكاء الاصطناعي في تحسين جودة المراجعة من وجهة نظر المحاسبين القانونيين اليمنيين»",
+    url: location.origin + location.pathname
+  };
+  if (navigator.share) {
+    navigator.share(data).catch(function () {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(data.url).then(function () {
+      toast("تم نسخ رابط الاستمارة");
+    }).catch(function () { toast(data.url); });
+  } else {
+    toast(data.url);
+  }
+}
+
+/* ---------- النتائج والإحصاءات ---------- */
+function barRow(label, count, total, cls) {
+  var p = pct(count, total);
+  return '<div class="bar-row"><div class="b-lbl">' + esc(label) + '</div>' +
+    '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + p + '%"></div></div>' +
+    '<div class="b-val">' + count + " · " + fmtPct(p) + "</div></div>";
+}
+function stackBar(c) {
+  var t = c.total || 0;
+  return '<div class="stack" aria-hidden="true">' +
+    '<i class="s-ok" style="width:' + pct(c.suitable, t) + '%"></i>' +
+    '<i class="s-edit" style="width:' + pct(c.suitable_with_edit, t) + '%"></i>' +
+    '<i class="s-no" style="width:' + pct(c.not_suitable, t) + '%"></i></div>' +
+    '<div class="legend">' +
+    '<span><i style="background:var(--ok)"></i>مناسب ' + c.suitable + " (" + fmtPct(pct(c.suitable, t)) + ")</span>" +
+    '<span><i style="background:#d9a514"></i>مناسب مع تعديل ' + c.suitable_with_edit + " (" + fmtPct(pct(c.suitable_with_edit, t)) + ")</span>" +
+    '<span><i style="background:#c62f2f"></i>غير مناسب ' + c.not_suitable + " (" + fmtPct(pct(c.not_suitable, t)) + ")</span></div>";
+}
+function notesHtml(notes) {
+  if (!notes || !notes.length) return "";
+  var html = '<ul class="notes-list">';
+  notes.forEach(function (n) { html += "<li>" + esc(n) + "</li>"; });
+  return html + "</ul>";
+}
+
+function renderStats(s) {
+  statsData = s;
+  var c = s.counters;
+  var html = '<div class="stat-grid">' +
+    '<div class="stat"><div class="num">' + c.users + '</div><div class="lbl">' + icon("i-users") + "المستخدمون</div></div>" +
+    '<div class="stat"><div class="num">' + c.interacted + '</div><div class="lbl">' + icon("i-activity") + "المتفاعلون</div></div>" +
+    '<div class="stat"><div class="num">' + c.completed + '</div><div class="lbl">' + icon("i-award") + "المحكّمون المكتملون</div></div>" +
+    '<div class="stat"><div class="num">' + fmtPct(c.completionRate) + '</div><div class="lbl">' + icon("i-check") + "نسبة الإكمال</div></div>" +
+    '<div class="stat"><div class="num">' + fmtPct(c.suitableRate) + '</div><div class="lbl">' + icon("i-percent") + "نسبة «مناسب» العامة</div></div>" +
+    "</div>";
+
+  if (!c.completed) {
+    html += '<div class="empty">لا توجد استمارات تحكيم مكتملة بعد.</div>';
+    $("results-body").innerHTML = html;
+    renderSubmissions(s);
+    return;
+  }
+
+  html += '<h3 style="color:var(--navy);margin:24px 0 4px">توزيع الحكم العام على الأداة</h3>';
+  html += barRow(VERDICT_LABELS.valid_as_is, s.verdicts.valid_as_is, c.completed, "ok");
+  html += barRow(VERDICT_LABELS.valid_after_edits, s.verdicts.valid_after_edits, c.completed, "edit");
+  html += barRow(VERDICT_LABELS.not_valid, s.verdicts.not_valid, c.completed, "no");
+
+  html += '<h3 style="color:var(--navy);margin:24px 0 4px">التقييم العام للفقرات الأربعين</h3>' + stackBar(s.overall);
+
+  if (s.demographicNotes && s.demographicNotes.length) {
+    html += '<h3 style="color:var(--navy);margin:24px 0 4px">ملاحظات على القسم الديموغرافي</h3>' + notesHtml(s.demographicNotes);
+  }
+
+  s.groups.forEach(function (g) {
+    html += '<div class="res-group"><div class="sec">' + esc(g.section) + "</div><h3>" + esc(g.title) + "</h3>" +
+      stackBar(g);
+    s.items.filter(function (it) { return it.groupId === g.id; }).forEach(function (it) {
+      html += '<div class="res-item"><div class="r-t"><span class="n">' + it.item + ".</span> " + esc(it.text) + "</div>" +
+        '<div class="stack" aria-hidden="true">' +
+        '<i class="s-ok" style="width:' + pct(it.suitable, it.total) + '%"></i>' +
+        '<i class="s-edit" style="width:' + pct(it.suitable_with_edit, it.total) + '%"></i>' +
+        '<i class="s-no" style="width:' + pct(it.not_suitable, it.total) + '%"></i></div>' +
+        '<div class="r-pcts">مناسب ' + it.suitable + " (" + fmtPct(pct(it.suitable, it.total)) + ") · " +
+        "مناسب مع تعديل " + it.suitable_with_edit + " (" + fmtPct(pct(it.suitable_with_edit, it.total)) + ") · " +
+        "غير مناسب " + it.not_suitable + " (" + fmtPct(pct(it.not_suitable, it.total)) + ")</div>" +
+        notesHtml(it.notes) + "</div>";
+    });
+    html += "</div>";
+  });
+
+  if (s.generalNotes && s.generalNotes.length) {
+    html += '<h3 style="color:var(--navy);margin:24px 0 4px">الملاحظات العامة الختامية</h3>' + notesHtml(s.generalNotes);
+  }
+
+  $("results-body").innerHTML = html;
+  renderSubmissions(s);
+}
+
+function renderSubmissions(s) {
+  var list = s.submissions || [];
+  var html = '<h3 style="color:var(--navy);margin:26px 0 4px">الاستمارات المُرسلة (' + list.length + ")</h3>";
+  if (!list.length) {
+    html += '<div class="empty">لا توجد استمارات مُرسلة بعد.</div>';
+  }
+  list.forEach(function (r) {
+    var j = r.judge || {};
+    var when = r.submittedAt ? new Date(r.submittedAt).toLocaleString("ar", {
+      year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit"
+    }) : "";
+    html += '<div class="sub-card"><div class="s-head">' +
+      '<span class="s-name">' + esc(j.name || "—") + "</span>" +
+      '<span class="s-meta">' + esc(r.reference || "") + (when ? " · " + esc(when) : "") + "</span></div>" +
+      '<div class="s-meta">الدرجة العلمية: ' + esc(j.degree || "—") +
+      " · التخصص الدقيق: " + esc(j.specialization || "—") +
+      " · جهة العمل: " + esc(j.workplace || "—") + "</div>" +
+      '<div class="s-meta">الحكم العام: ' + esc(VERDICT_LABELS[r.verdict] || r.verdict || "—") + "</div>";
+    if (r.demoNote) html += '<div class="s-ans"><b>ملاحظة على القسم الديموغرافي:</b> ' + esc(r.demoNote) + "</div>";
+    if (r.generalNotes) html += '<div class="s-ans"><b>ملاحظات عامة:</b> ' + esc(r.generalNotes) + "</div>";
+    html += "<details><summary>تقييمات الفقرات الأربعين وملاحظاتها</summary>";
+    (r.answers || []).forEach(function (a) {
+      html += '<div class="s-ans"><b>' + a.item + ".</b> " + esc(VALUE_LABELS[a.value] || a.value) +
+        (a.note ? " — " + esc(a.note) : "") + "</div>";
+    });
+    html += "</details></div>";
+  });
+  $("submissions-body").innerHTML = html;
+}
+
+function loadStats(showError) {
+  if (!adminKey) return Promise.resolve();
+  return api("/api/stats", { headers: { "X-Admin-Key": adminKey } }).then(function (s) {
+    $("owner-login").classList.add("hidden");
+    $("owner-panel").classList.remove("hidden");
+    renderStats(s);
+  }).catch(function (e) {
+    if (/غير مصرّح/.test(e.message)) {
+      adminKey = "";
+      try { sessionStorage.removeItem("arb_admin_key"); } catch (err) {}
+      statsData = null;
+      $("owner-panel").classList.add("hidden");
+      $("owner-login").classList.remove("hidden");
+      $("f-admin-key").classList.add("invalid");
+      throw e;
+    }
+    if (showError) toast("تعذّر التحميل: " + e.message);
+    if (!statsData) $("results-body").innerHTML = '<div class="empty">تعذّر التحميل. تحقق من الاتصال ثم اضغط «تحديث».</div>';
+  });
+}
+
+function ownerLogin() {
+  var key = $("admin-key").value.trim();
+  var alertBox = $("owner-alert");
+  if (!key) {
+    $("f-admin-key").classList.add("invalid");
+    return;
+  }
+  adminKey = key;
+  alertBox.classList.remove("show");
+  loadStats(false).then(function () {
+    try { sessionStorage.setItem("arb_admin_key", adminKey); } catch (e) {}
+    $("admin-key").value = "";
+    startStatsTimer();
+  }).catch(function () {
+    alertBox.textContent = "المفتاح غير صحيح.";
+    alertBox.classList.add("show");
+  });
+}
+
+function ownerLogout() {
+  adminKey = "";
+  statsData = null;
+  try { sessionStorage.removeItem("arb_admin_key"); } catch (e) {}
+  clearInterval(statsTimer);
+  $("owner-panel").classList.add("hidden");
+  $("owner-login").classList.remove("hidden");
+  $("results-body").innerHTML = '<div class="empty">جارٍ التحميل…</div>';
+  $("submissions-body").innerHTML = "";
+}
+
+function startStatsTimer() {
+  clearInterval(statsTimer);
+  statsTimer = setInterval(function () {
+    if (adminKey && !$("view-owner").classList.contains("hidden") &&
+        document.visibilityState === "visible") loadStats(false);
+  }, 30000);
+}
+
+function exportCsv() {
+  if (!statsData) { toast("جارٍ تحميل الإحصاءات أولاً"); loadStats(true); return; }
+  var s = statsData, c = s.counters;
+  function cell(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+  var rows = [];
+  rows.push(["استمارة تحكيم أداة الدراسة — النتائج المجمعة"].map(cell).join(","));
+  rows.push(["المستخدمون", "المتفاعلون", "المحكّمون المكتملون", "نسبة الإكمال %", "نسبة مناسب العامة %"].map(cell).join(","));
+  rows.push([c.users, c.interacted, c.completed, c.completionRate, c.suitableRate].map(cell).join(","));
+  rows.push("");
+  rows.push(["الحكم العام", "العدد", "النسبة %"].map(cell).join(","));
+  Object.keys(VERDICT_LABELS).forEach(function (v) {
+    rows.push([VERDICT_LABELS[v], s.verdicts[v], pct(s.verdicts[v], c.completed)].map(cell).join(","));
+  });
+  rows.push("");
+  rows.push(["المجموعة", "مناسب", "مناسب مع تعديل", "غير مناسب", "المجموع", "نسبة مناسب %"].map(cell).join(","));
+  s.groups.forEach(function (g) {
+    rows.push([g.title, g.suitable, g.suitable_with_edit, g.not_suitable, g.total, pct(g.suitable, g.total)].map(cell).join(","));
+  });
+  rows.push("");
+  rows.push(["رقم الفقرة", "المجموعة", "الفقرة", "مناسب", "مناسب مع تعديل", "غير مناسب", "المجموع", "نسبة مناسب %", "الملاحظات والتعديلات المقترحة"].map(cell).join(","));
+  s.items.forEach(function (it) {
+    rows.push([it.item, it.groupTitle, it.text, it.suitable, it.suitable_with_edit, it.not_suitable,
+      it.total, pct(it.suitable, it.total), (it.notes || []).join(" | ")].map(cell).join(","));
+  });
+  if (s.demographicNotes && s.demographicNotes.length) {
+    rows.push("");
+    rows.push(["ملاحظات على القسم الديموغرافي"].map(cell).join(","));
+    s.demographicNotes.forEach(function (n) { rows.push([n].map(cell).join(",")); });
+  }
+  if (s.generalNotes && s.generalNotes.length) {
+    rows.push("");
+    rows.push(["الملاحظات العامة الختامية"].map(cell).join(","));
+    s.generalNotes.forEach(function (n) { rows.push([n].map(cell).join(",")); });
+  }
+  if (s.submissions && s.submissions.length) {
+    rows.push("");
+    rows.push(["الاستمارات المُرسلة"].map(cell).join(","));
+    rows.push(["الرقم المرجعي", "تاريخ الإرسال", "الاسم الكريم", "الدرجة العلمية", "التخصص الدقيق", "جهة العمل", "الحكم العام", "ملاحظة القسم الديموغرافي", "الملاحظات العامة"].map(cell).join(","));
+    s.submissions.forEach(function (r) {
+      var j = r.judge || {};
+      rows.push([r.reference, r.submittedAt, j.name, j.degree, j.specialization, j.workplace,
+        VERDICT_LABELS[r.verdict] || r.verdict, r.demoNote, r.generalNotes].map(cell).join(","));
+    });
+  }
+  var blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "نتائج-تحكيم-أداة-الدراسة.csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast("تم تصدير ملف النتائج");
+}
+
+/* ---------- التبويبات والتهيئة ---------- */
+function applyRoute() {
+  var owner = location.hash === "#owner";
+  $("view-form").classList.toggle("hidden", owner);
+  $("view-owner").classList.toggle("hidden", !owner);
+  document.querySelector(".cover").classList.toggle("hidden", owner);
+  document.querySelector(".info-grid").classList.toggle("hidden", owner);
+  if (owner) {
+    if (adminKey) {
+      loadStats(false).then(startStatsTimer).catch(function () {});
+    } else {
+      $("owner-login").classList.remove("hidden");
+      $("owner-panel").classList.add("hidden");
+    }
+    window.scrollTo({ top: 0 });
+  } else {
+    clearInterval(statsTimer);
+  }
+}
+
+function bindJudgeField(inputId, key, wrapId) {
+  var el = $(inputId);
+  el.value = draft.judge[key] || "";
+  el.addEventListener("input", function () {
+    draft.judge[key] = el.value;
+    saveDraft();
+    if (el.value.trim().length >= 2) $(wrapId).classList.remove("invalid");
+    if (el.value.trim()) markInteracted();
+  });
+}
+
+function init() {
+  renderDemographics();
+  bindJudgeField("judge-name", "name", "f-name");
+  bindJudgeField("judge-degree", "degree", "f-degree");
+  bindJudgeField("judge-specialization", "specialization", "f-specialization");
+  bindJudgeField("judge-workplace", "workplace", "f-workplace");
+
+  var demoNote = $("demo-note");
+  demoNote.value = draft.demoNote || "";
+  demoNote.addEventListener("input", function () {
+    draft.demoNote = demoNote.value; saveDraft();
+    if (demoNote.value.trim()) markInteracted();
+  });
+  var generalNotes = $("general-notes");
+  generalNotes.value = draft.generalNotes || "";
+  generalNotes.addEventListener("input", function () {
+    draft.generalNotes = generalNotes.value; saveDraft();
+    if (generalNotes.value.trim()) markInteracted();
+  });
+
+  $("mode-single").addEventListener("click", function () {
+    draft.mode = "single"; saveDraft(); refreshForm(false);
+  });
+  $("mode-all").addEventListener("click", function () {
+    draft.mode = "all"; saveDraft(); refreshForm(false);
+  });
+  $("btn-submit").addEventListener("click", submitForm);
+  $("btn-share-top").addEventListener("click", sharePage);
+  $("btn-success-share").addEventListener("click", sharePage);
+  $("btn-new-form").addEventListener("click", resetForm);
+  $("btn-owner-login").addEventListener("click", ownerLogin);
+  $("admin-key").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") ownerLogin();
+  });
+  $("btn-owner-logout").addEventListener("click", ownerLogout);
+  window.addEventListener("hashchange", applyRoute);
+  $("btn-csv").addEventListener("click", exportCsv);
+  $("btn-print").addEventListener("click", function () {
+    if (!statsData) loadStats(true).then(function () { window.print(); });
+    else window.print();
+  });
+  $("btn-refresh-stats").addEventListener("click", function () { loadStats(true); });
+
+  refreshForm(false);
+  applyRoute();
+
+  postJson("/api/visit", { visitorId: visitorId }).catch(function () {});
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
